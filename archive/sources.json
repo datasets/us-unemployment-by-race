@@ -1,0 +1,197 @@
+{
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "bls-1972-1981.json",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "post": {
+        "seriesid": [
+          "LNS14000000",
+          "LNS14000003",
+          "LNS14000006",
+          "LNS14000009",
+          "LNS14032183",
+          "LNS14000028",
+          "LNS14000029",
+          "LNS14000031",
+          "LNS14000032",
+          "LNS12300000",
+          "LNS12300003",
+          "LNS12300006",
+          "LNS12300009",
+          "LNS12332183",
+          "LNU04000000",
+          "LNU04000003",
+          "LNU04000006",
+          "LNU04000009",
+          "LNU04032183"
+        ],
+        "startyear": "1972",
+        "endyear": "1981"
+      },
+      "bytes": 161533,
+      "sha256": "6062229ebd06f505be81b2e0cad6cd5c22275e32990f28712973e9a2eee520a8",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "name": "bls-1982-1991.json",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "post": {
+        "seriesid": [
+          "LNS14000000",
+          "LNS14000003",
+          "LNS14000006",
+          "LNS14000009",
+          "LNS14032183",
+          "LNS14000028",
+          "LNS14000029",
+          "LNS14000031",
+          "LNS14000032",
+          "LNS12300000",
+          "LNS12300003",
+          "LNS12300006",
+          "LNS12300009",
+          "LNS12332183",
+          "LNU04000000",
+          "LNU04000003",
+          "LNU04000006",
+          "LNU04000009",
+          "LNU04032183"
+        ],
+        "startyear": "1982",
+        "endyear": "1991"
+      },
+      "bytes": 165088,
+      "sha256": "29680b789c473e752fac92eb7bceb513325f8810c9efd834f3e5bca2a1b04054",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "name": "bls-1992-2001.json",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "post": {
+        "seriesid": [
+          "LNS14000000",
+          "LNS14000003",
+          "LNS14000006",
+          "LNS14000009",
+          "LNS14032183",
+          "LNS14000028",
+          "LNS14000029",
+          "LNS14000031",
+          "LNS14000032",
+          "LNS12300000",
+          "LNS12300003",
+          "LNS12300006",
+          "LNS12300009",
+          "LNS12332183",
+          "LNU04000000",
+          "LNU04000003",
+          "LNU04000006",
+          "LNU04000009",
+          "LNU04032183"
+        ],
+        "startyear": "1992",
+        "endyear": "2001"
+      },
+      "bytes": 166651,
+      "sha256": "b77d84bf480c7dbb9cdaaeb3954c1553c0addb4aba505fe32b2d8228a34f5bdf",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "name": "bls-2002-2011.json",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "post": {
+        "seriesid": [
+          "LNS14000000",
+          "LNS14000003",
+          "LNS14000006",
+          "LNS14000009",
+          "LNS14032183",
+          "LNS14000028",
+          "LNS14000029",
+          "LNS14000031",
+          "LNS14000032",
+          "LNS12300000",
+          "LNS12300003",
+          "LNS12300006",
+          "LNS12300009",
+          "LNS12332183",
+          "LNU04000000",
+          "LNU04000003",
+          "LNU04000006",
+          "LNU04000009",
+          "LNU04032183"
+        ],
+        "startyear": "2002",
+        "endyear": "2011"
+      },
+      "bytes": 191694,
+      "sha256": "ba55ba1cb558ff978f4748dcd5beea1efa31cb3657198d9c0ce8c4374a473d88",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "name": "bls-2012-2021.json",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "post": {
+        "seriesid": [
+          "LNS14000000",
+          "LNS14000003",
+          "LNS14000006",
+          "LNS14000009",
+          "LNS14032183",
+          "LNS14000028",
+          "LNS14000029",
+          "LNS14000031",
+          "LNS14000032",
+          "LNS12300000",
+          "LNS12300003",
+          "LNS12300006",
+          "LNS12300009",
+          "LNS12332183",
+          "LNU04000000",
+          "LNU04000003",
+          "LNU04000006",
+          "LNU04000009",
+          "LNU04032183"
+        ],
+        "startyear": "2012",
+        "endyear": "2021"
+      },
+      "bytes": 193534,
+      "sha256": "6a410c498876cc93b8290372df01f1b5b25951095f06d2c05627cdaf24241d0e",
+      "retrieved": "2026-12-22"
+    },
+    {
+      "name": "bls-2022-2031.json",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "post": {
+        "seriesid": [
+          "LNS14000000",
+          "LNS14000003",
+          "LNS14000006",
+          "LNS14000009",
+          "LNS14032183",
+          "LNS14000028",
+          "LNS14000029",
+          "LNS14000031",
+          "LNS14000032",
+          "LNS12300000",
+          "LNS12300003",
+          "LNS12300006",
+          "LNS12300009",
+          "LNS12332183",
+          "LNU04000000",
+          "LNU04000003",
+          "LNU04000006",
+          "LNU04000009",
+          "LNU04032183"
+        ],
+        "startyear": "2022",
+        "endyear": "2026"
+      },
+      "bytes": 100260,
+      "sha256": "6c5417b018acc31c9d7f1c8e3d21b9f34babb1763efe11c465182be93a9f2864",
+      "retrieved": "2026-12-22"
+    }
+  ]
+}

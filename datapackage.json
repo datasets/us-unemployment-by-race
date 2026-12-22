@@ -1,0 +1,676 @@
+{
+  "name": "us-unemployment-by-race",
+  "title": "US Unemployment Rate by Race",
+  "description": "Monthly unemployment rates for Black, White, Hispanic and Asian Americans since 1972. Black unemployment has averaged twice the White rate; it hit a record low of 4.8% in April 2023 and was 6.4% in November 2026.",
+  "keywords": [
+    "unemployment by race",
+    "us unemployment rate",
+    "black unemployment rate",
+    "white unemployment rate",
+    "hispanic unemployment rate",
+    "asian unemployment rate",
+    "racial unemployment gap",
+    "employment by race",
+    "monthly unemployment data"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US Public Domain",
+      "path": "https://www.bls.gov/opub/copyright-information.htm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Bureau of Labor Statistics, Current Population Survey",
+      "path": "https://www.bls.gov/cps/"
+    },
+    {
+      "title": "BLS Public Data API",
+      "path": "https://www.bls.gov/developers/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 120,
+    "gate": {
+      "minRows": 659,
+      "key": "month",
+      "maxKeyLoss": 0,
+      "dateField": "month",
+      "resources": {
+        "data/employment.csv": {
+          "minRows": 659,
+          "key": "month",
+          "dateField": "month"
+        },
+        "data/annual.csv": {
+          "minRows": 54,
+          "key": "year",
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/monthly.csv",
+      "name": "monthly",
+      "title": "Unemployment rate by race and ethnicity, one row per month",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM). October 2025 is blank: no survey was held."
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "Unemployment rate, everyone aged 16 and over, % of those working or looking for work, seasonally adjusted.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "white",
+            "type": "number",
+            "description": "Unemployment rate, White people aged 16 and over, % of those working or looking for work, seasonally adjusted.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "black",
+            "type": "number",
+            "description": "Unemployment rate, Black or African American people aged 16 and over, % of those working or looking for work, seasonally adjusted.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "hispanic",
+            "type": "number",
+            "description": "Unemployment rate, Hispanic or Latino people of any race aged 16 and over, % of those working or looking for work, seasonally adjusted. From March 1973.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "asian",
+            "type": "number",
+            "description": "Unemployment rate, Asian people aged 16 and over, % of those working or looking for work, seasonally adjusted. From 2003.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "black_to_white_ratio",
+            "type": "number",
+            "description": "Black unemployment rate divided by the White rate; 2 means twice as high, 1 means the same.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "white_men_20_and_over",
+            "type": "number",
+            "description": "Unemployment rate, White men aged 20 and over, %, seasonally adjusted.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "white_women_20_and_over",
+            "type": "number",
+            "description": "Unemployment rate, White women aged 20 and over, %, seasonally adjusted.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "black_men_20_and_over",
+            "type": "number",
+            "description": "Unemployment rate, Black men aged 20 and over, %, seasonally adjusted.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "black_women_20_and_over",
+            "type": "number",
+            "description": "Unemployment rate, Black women aged 20 and over, %, seasonally adjusted.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/annual.csv",
+      "name": "annual",
+      "title": "Average unemployment rate by race and ethnicity, one row per year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. 2025 averages 11 months, without October."
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "Unemployment rate, everyone aged 16 and over, average for the year, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "white",
+            "type": "number",
+            "description": "Unemployment rate, White people aged 16 and over, average for the year, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "black",
+            "type": "number",
+            "description": "Unemployment rate, Black or African American people aged 16 and over, average for the year, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "hispanic",
+            "type": "number",
+            "description": "Unemployment rate, Hispanic or Latino people of any race aged 16 and over, average for the year, %. From 1974.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "asian",
+            "type": "number",
+            "description": "Unemployment rate, Asian people aged 16 and over, average for the year, %. From 2000.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "black_to_white_ratio",
+            "type": "number",
+            "description": "Black unemployment rate divided by the White rate; 2 means twice as high, 1 means the same. Worked out before the rates are rounded.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/employment.csv",
+      "name": "employment",
+      "title": "Share of people with a job by race and ethnicity, one row per month",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM). October 2025 is blank: no survey was held."
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "Share of everyone aged 16 and over who have a job, %, seasonally adjusted.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "white",
+            "type": "number",
+            "description": "Share of White people aged 16 and over who have a job, %, seasonally adjusted.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "black",
+            "type": "number",
+            "description": "Share of Black or African American people aged 16 and over who have a job, %, seasonally adjusted.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "hispanic",
+            "type": "number",
+            "description": "Share of Hispanic or Latino people of any race aged 16 and over who have a job, %, seasonally adjusted. From March 1973.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "asian",
+            "type": "number",
+            "description": "Share of Asian people aged 16 and over who have a job, %, seasonally adjusted. From 2003.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "black-and-white-unemployment",
+      "title": "Black unemployment in America has averaged twice the White rate since 1972",
+      "description": "Unemployment rate by month, %, seasonally adjusted. The Black rate has been higher than the White rate in every month on record. It peaked at 21.2% in January 1983 and hit a low of 4.8% in April 2023. In November 2026 it was 6.4%, against 3.5% for White workers. There is no figure for October 2025.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "filter": "datum.black !== null && datum.black !== '' && isValid(datum.black)"
+          },
+          {
+            "calculate": "isDate(datum.month) || isNumber(datum.month) ? toDate(datum.month) : toDate(slice(datum.month, 0, 7) + '-01')",
+            "as": "t"
+          },
+          {
+            "calculate": "toNumber(datum.black)",
+            "as": "Black"
+          },
+          {
+            "calculate": "toNumber(datum.white)",
+            "as": "White"
+          },
+          {
+            "calculate": "utcFormat(datum.t, '%B %Y')",
+            "as": "mon"
+          },
+          {
+            "calculate": "utcyear(datum.t) * 100 + utcmonth(datum.t) + 1",
+            "as": "ym"
+          },
+          {
+            "fold": [
+              "Black",
+              "White"
+            ],
+            "as": [
+              "group",
+              "v"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "t",
+            "type": "temporal",
+            "title": null,
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "format": "%Y",
+              "tickCount": 8,
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Unemployment rate (%)",
+            "axis": {
+              "tickCount": 5
+            },
+            "scale": {
+              "zero": true
+            }
+          },
+          "color": {
+            "field": "group",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Black",
+                "White"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 50,
+              "opacity": 0
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "mon",
+                  "title": "Month"
+                },
+                {
+                  "field": "group",
+                  "title": "Group"
+                },
+                {
+                  "field": "v",
+                  "title": "Unemployment rate (%)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "(datum.ym === 199301 && datum.group === 'Black') || (datum.ym === 199806 && datum.group === 'White')"
+              },
+              {
+                "calculate": "datum.group === 'Black' ? 16 : 2.4",
+                "as": "ly"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 14,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "ly",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "group"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.group === 'Black' && (datum.ym === 198301 || datum.ym === 202304)"
+              },
+              {
+                "calculate": "datum.ym === 198301 ? 'January 1983: 21.2%' : 'April 2023: 4.8%'",
+                "as": "lab"
+              },
+              {
+                "calculate": "datum.ym === 198301 ? 22.3 : 1.6",
+                "as": "ly"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 60
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "fontSize": 12
+                },
+                "encoding": {
+                  "y": {
+                    "field": "ly",
+                    "type": "quantitative"
+                  },
+                  "text": {
+                    "field": "lab"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "black-to-white-ratio",
+      "title": "Black unemployment was 2.6 times the White rate in 1989 and 1.8 times in 2025",
+      "description": "Black unemployment rate divided by the White rate, yearly averages; 1 would mean equal rates. The gap was widest in the late 1980s. It was narrowest in 2020, at 1.6, when White unemployment also shot up in the pandemic, and dipped below 1.7 again in 2023 and 2024. The 2025 average leaves out October.",
+      "resources": [
+        "annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.black_to_white_ratio)",
+            "as": "v"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "domainMin": 1972,
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Black rate as a multiple of the White rate",
+            "axis": {
+              "values": [
+                1,
+                1.5,
+                2,
+                2.5
+              ],
+              "format": ".1f"
+            },
+            "scale": {
+              "domain": [
+                0.9,
+                2.8
+              ],
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 2.5
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 60,
+              "opacity": 0
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Black rate / White rate",
+                  "format": ".2f"
+                },
+                {
+                  "field": "black",
+                  "title": "Black (%)"
+                },
+                {
+                  "field": "white",
+                  "title": "White (%)"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#8b929d",
+              "strokeDash": [
+                4,
+                4
+              ]
+            },
+            "encoding": {
+              "x": null,
+              "y": {
+                "datum": 1
+              },
+              "tooltip": null
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1972"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "dy": -9,
+              "fontSize": 12,
+              "color": "#6b7280",
+              "text": "Equal rates"
+            },
+            "encoding": {
+              "y": {
+                "datum": 1
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1989 || datum.yr === 2020 || datum.yr === 2025"
+              },
+              {
+                "calculate": "datum.yr + ': ' + format(datum.v, '.1f')",
+                "as": "lab"
+              },
+              {
+                "calculate": "datum.yr === 2020 ? datum.v - 0.1 : datum.yr === 2025 ? datum.v + 0.22 : datum.v + 0.1",
+                "as": "ly"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "size": 60,
+                  "color": "#111827"
+                }
+              },
+              {
+                "mark": {
+                  "type": "text",
+                  "fontSize": 12,
+                  "color": "#111827",
+                  "align": {
+                    "expr": "datum.yr === 2025 ? 'right' : 'center'"
+                  }
+                },
+                "encoding": {
+                  "y": {
+                    "field": "ly",
+                    "type": "quantitative"
+                  },
+                  "text": {
+                    "field": "lab"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
