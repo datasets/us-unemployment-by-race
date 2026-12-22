@@ -1,7 +1,7 @@
 {
   "name": "us-unemployment-by-race",
   "title": "US Unemployment Rate by Race",
-  "description": "Monthly unemployment rates for Black, White, Hispanic and Asian Americans since 1972. Black unemployment has averaged twice the White rate; it hit a record low of 4.8% in April 2023 and was 6.4% in November 2026.",
+  "description": "Monthly unemployment rates for Black and White Americans since 1972, Hispanic since 1973 and Asian since 2003. Black unemployment has averaged twice the White rate; its record low was 4.8%, in April 2023.",
   "keywords": [
     "unemployment by race",
     "us unemployment rate",
@@ -221,7 +221,7 @@
           {
             "name": "asian",
             "type": "number",
-            "description": "Unemployment rate, Asian people aged 16 and over, average for the year, %. From 2000.",
+            "description": "Unemployment rate, Asian people aged 16 and over, average for the year, %. From 2000; until 2002 the group includes Pacific Islanders.",
             "constraints": {
               "minimum": 0,
               "maximum": 100
@@ -258,7 +258,7 @@
           {
             "name": "total",
             "type": "number",
-            "description": "Share of everyone aged 16 and over who have a job, %, seasonally adjusted.",
+            "description": "Share of people aged 16 and over who have a job, %, seasonally adjusted. Leaves out people in institutions and on active military duty.",
             "constraints": {
               "minimum": 0,
               "maximum": 100
@@ -308,7 +308,7 @@
     {
       "name": "black-and-white-unemployment",
       "title": "Black unemployment in America has averaged twice the White rate since 1972",
-      "description": "Unemployment rate by month, %, seasonally adjusted. The Black rate has been higher than the White rate in every month on record. It peaked at 21.2% in January 1983 and hit a low of 4.8% in April 2023. In November 2026 it was 6.4%, against 3.5% for White workers. There is no figure for October 2025.",
+      "description": "Unemployment rate by month, %, seasonally adjusted. The Black rate has been higher than the White rate in every month with figures. It peaked at 21.2% in January 1983 and hit a low of 4.8% in April 2023. In November 2026 it was 6.4%, against 3.5% for White workers. There is no figure for October 2025.",
       "resources": [
         "monthly"
       ],
