@@ -32,7 +32,7 @@ The share of people aged 16 and over who have a job, by month and group, seasona
 
 - **October 2025 is blank.** The survey wasn't held that month because of the federal government shutdown. The 2025 averages cover the other 11 months.
 - **Groups overlap.** Hispanic people can be of any race, so most are also counted as White, Black or Asian. Since 2003 the race groups leave out anyone who reports more than one race.
-- **Some people are not counted at all.** The survey leaves out people in prisons, nursing homes and other institutions, and those on active military duty. That matters when comparing groups, because imprisonment rates differ.
+- **Some people are not counted at all.** The survey leaves out people in prisons, nursing homes and other institutions, and those on active military duty.
 - **Smaller groups jump around.** These are survey estimates, so a one-month move in the Black, Hispanic or Asian rate may be noise.
 - **Recent years get revised.** Each January the Bureau recalculates its seasonal adjustment for the past five years.
 - **Early pandemic rates are too low.** Many people sent home in spring 2020 were recorded as employed. The true overall rate that April was perhaps five points higher than the published 14.8%.
